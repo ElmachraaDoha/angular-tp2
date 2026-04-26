@@ -1,0 +1,50 @@
+<!-- SEARCH -->
+<section>
+  <h3> Recherche de contacts</h3>
+
+  <input
+    [(ngModel)]="recherche"
+    placeholder="Rechercher par nom ou email..."
+  />
+
+  <p>{{ contactsFiltres.length }} résultat(s)</p>
+</section>
+
+<hr />
+
+<!-- STATS -->
+<section>
+  <p *ngIf="nombreAjouts > 0">
+    {{ nombreAjouts }} contact(s) ajouté(s) depuis le chargement
+  </p>
+
+  <small> Liste chargée à : {{ dateChargement }}</small>
+</section>
+
+<hr />
+
+<!-- EMPTY STATE -->
+<section *ngIf="contactsFiltres.length === 0">
+  <p> Aucun contact trouvé.</p>
+</section>
+
+<!-- LIST -->
+<section *ngIf="contactsFiltres.length > 0">
+  <h3>Liste des contacts ({{ contactsFiltres.length }})</h3>
+
+  <ul>
+    <li *ngFor="let c of contactsFiltres; let i = index">
+      <div>
+        <strong>{{ i + 1 }}. {{ c.nom }}</strong>
+        <p>{{ c.email }}</p>
+        <small *ngIf="c.telephone">
+           {{ c.telephone }}
+        </small>
+      </div>
+
+      <button (click)="supprimer(i)">
+         Supprimer
+      </button>
+    </li>
+  </ul>
+</section>
